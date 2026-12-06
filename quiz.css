@@ -1,0 +1,191 @@
+:root {
+  --bg: #f6f1e7;
+  --surface: #fffdf9;
+  --ink: #1d1b18;
+  --muted: #5e584f;
+  --line: #1d1b18;
+  --accent: #d45b38;
+  --accent-soft: #f7dfd6;
+  --ok: #2e6f40;
+  --bad: #b83227;
+  --font-scale: 1rem;
+}
+
+body[data-theme="slate"] {
+  --bg: #ebe9e2;
+  --surface: #f8f6f0;
+  --accent: #b86b28;
+  --accent-soft: #f5e6d3;
+}
+
+body[data-font="lg"] {
+  --font-scale: 1.12rem;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-size: var(--font-scale);
+  line-height: 1.5;
+  padding: 20px;
+}
+
+.topbar, .shell { max-width: 780px; margin: 0 auto; }
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.brand { display: flex; align-items: center; gap: 12px; }
+
+.badge {
+  background: var(--accent);
+  color: #fffdf9;
+  font-weight: 800;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 2px solid var(--line);
+  font-size: 0.85rem;
+}
+
+.subtitle { color: var(--muted); font-size: 0.9rem; }
+.prefs { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.chip, .btn {
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+  padding: 8px 14px;
+  box-shadow: 3px 3px 0 var(--line);
+  transition: transform 0.1s ease;
+}
+
+.chip:active, .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--line); }
+.btn.primary { background: var(--accent); color: #fffdf9; }
+.btn.ghost { background: var(--bg); }
+
+.panel {
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 5px 5px 0 var(--line);
+}
+
+.hidden { display: none; }
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin: 18px 0 22px;
+}
+
+label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 0.9rem; }
+
+input, select {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 2px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+
+.quiz-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.pill {
+  background: var(--accent-soft);
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.pill.soft { background: var(--bg); }
+.timer-readout { font-variant-numeric: tabular-nums; font-weight: 800; }
+
+.timer-track {
+  height: 10px;
+  background: var(--bg);
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.timer-fill {
+  height: 100%;
+  width: 100%;
+  background: var(--accent);
+  transition: width 0.25s linear;
+}
+
+.prompt { font-size: 1.15rem; font-weight: 700; margin-bottom: 16px; }
+.options { display: grid; gap: 10px; }
+
+.opt-btn {
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 2px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.opt-btn.selected { background: var(--accent-soft); outline: 2px solid var(--accent); }
+.opt-btn.correct { border-color: var(--ok); background: #e3f3e8; color: var(--ok); }
+.opt-btn.wrong { border-color: var(--bad); background: #fbe5e3; color: var(--bad); }
+
+.feedback {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--bg);
+  border-left: 4px solid var(--accent);
+  font-size: 0.92rem;
+}
+
+.quiz-actions, .board-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.board-head { margin-top: 0; margin-bottom: 14px; }
+.score-banner { font-size: 1.15rem; font-weight: 800; margin: 12px 0 16px; color: var(--accent); }
+.review-list, .board-list { display: grid; gap: 10px; margin-bottom: 18px; }
+
+.review-item, .board-row {
+  padding: 12px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}

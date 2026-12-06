@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Concept &amp; Code Practice Hub</title>
+  <link rel="stylesheet" href="quiz.css" />
+</head>
+<body data-theme="warm" data-font="md">
+  <header class="topbar">
+    <div class="brand">
+      <span class="badge">Q//LAB</span>
+      <div>
+        <h1>Practice &amp; Concept Hub</h1>
+        <p class="subtitle">Timed drills, instant checks, server-graded scores</p>
+      </div>
+    </div>
+
+    <div class="prefs">
+      <button type="button" class="chip" id="fontBtn" title="Cycle font size">A / A+</button>
+      <button type="button" class="chip" id="themeBtn" title="Switch surface tone">Desk Tone</button>
+      <button type="button" class="chip" id="boardBtn">Leaderboard</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- Setup Screen -->
+    <section class="panel" id="setupPanel">
+      <h2>Start a Practice Session</h2>
+      <div class="form-grid">
+        <label>
+          <span>Your Name</span>
+          <input type="text" id="playerName" placeholder="e.g. Alex" maxlength="40" />
+        </label>
+        <label>
+          <span>Topic</span>
+          <select id="topicSelect">
+            <option value="All">All Topics</option>
+            <option value="Web Tech">Web Tech</option>
+            <option value="CS Core">CS Core</option>
+          </select>
+        </label>
+        <label>
+          <span>Timer (seconds)</span>
+          <select id="durationSelect">
+            <option value="90">90s Sprint</option>
+            <option value="180" selected>180s Standard</option>
+            <option value="300">300s Deep Drill</option>
+          </select>
+        </label>
+      </div>
+      <button type="button" class="btn primary" id="startBtn">Begin Session</button>
+    </section>
+
+    <!-- Active Quiz Card -->
+    <section class="panel hidden" id="quizPanel">
+      <div class="quiz-meta">
+        <span class="pill" id="qCounter">Question 1 / 4</span>
+        <span class="pill soft" id="qTopic">Web Tech</span>
+        <span class="timer-readout" id="timerText">03:00</span>
+      </div>
+      <div class="timer-track"><div class="timer-fill" id="timerFill"></div></div>
+
+      <article class="question-card">
+        <p class="prompt" id="qPrompt"></p>
+        <div class="options" id="optionsList"></div>
+        <p class="feedback hidden" id="instantFeedback"></p>
+      </article>
+
+      <div class="quiz-actions">
+        <button type="button" class="btn ghost" id="prevBtn">Previous</button>
+        <button type="button" class="btn ghost" id="nextBtn">Next</button>
+        <button type="button" class="btn primary" id="submitBtn">Submit Attempt</button>
+      </div>
+    </section>
+
+    <!-- Result Summary -->
+    <section class="panel hidden" id="resultPanel">
+      <h2>Attempt Summary</h2>
+      <p class="score-banner" id="scoreBanner"></p>
+      <div id="reviewList" class="review-list"></div>
+      <button type="button" class="btn primary" id="retryBtn">Practice Again</button>
+    </section>
+
+    <!-- Leaderboard -->
+    <section class="panel hidden" id="boardPanel">
+      <div class="board-head">
+        <h2>Recent Attempts &amp; Scores</h2>
+        <button type="button" class="btn ghost" id="backFromBoardBtn">Back</button>
+      </div>
+      <div id="boardRows" class="board-list"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
