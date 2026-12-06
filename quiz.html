@@ -17,6 +17,7 @@
     </div>
 
     <div class="prefs">
+      <button type="button" class="chip" id="importBtn">Import / Generate</button>
       <button type="button" class="chip" id="fontBtn" title="Cycle font size">A / A+</button>
       <button type="button" class="chip" id="themeBtn" title="Switch surface tone">Desk Tone</button>
       <button type="button" class="chip" id="boardBtn">Leaderboard</button>
@@ -50,6 +51,34 @@
         </label>
       </div>
       <button type="button" class="btn primary" id="startBtn">Begin Session</button>
+    </section>
+
+    <!-- Generate / Import From Resources -->
+    <section class="panel hidden" id="importPanel">
+      <div class="board-head">
+        <h2>Generate Questions From Resources</h2>
+        <button type="button" class="btn ghost" id="backFromImportBtn">Back</button>
+      </div>
+      <div class="form-grid">
+        <label>
+          <span>Target Topic</span>
+          <input type="text" id="genTopic" placeholder="e.g. Operating Systems" />
+        </label>
+        <label>
+          <span>Number of Questions</span>
+          <input type="number" id="genCount" value="6" min="1" max="20" />
+        </label>
+        <label>
+          <span>Upload File (.csv, .txt, .md, .docx, .pdf)</span>
+          <input type="file" id="genFile" accept=".csv,.txt,.md,.docx,.pdf" />
+        </label>
+      </div>
+      <label style="margin-bottom: 14px;">
+        <span>Paste Notes or Enter a Generation Prompt</span>
+        <textarea id="genText" rows="5" placeholder="Paste study notes, Term: Definition lines, or write a prompt like 'Generate 6 questions on deadlocks and semaphores'"></textarea>
+      </label>
+      <button type="button" class="btn primary" id="runGenerateBtn">Generate &amp; Save to Question Bank</button>
+      <p class="feedback hidden" id="genStatus"></p>
     </section>
 
     <!-- Active Quiz Card -->

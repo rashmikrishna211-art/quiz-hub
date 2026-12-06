@@ -189,3 +189,23 @@ input, select {
   gap: 12px;
   align-items: center;
 }
+input, select, textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 2px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+input[type="file"] {
+  padding: 7px 10px;
+  font-size: 0.85rem;
+}

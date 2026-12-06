@@ -23,4 +23,17 @@ while ($row = $res->fetch_assoc()) {
   ];
 }
 
-echo json_encode(["questions" => $questions]);
+$topicsRes = $conn->query("SELECT DISTINCT topic FROM questions ORDER BY topic ASC");
+$topics = [];
+if ($topicsRes) {
+  while ($t = $topicsRes->fetch_assoc()) {
+    if (!empty($t["topic"])) {
+      $topics[] = $t["topic"];
+    }
+  }
+}
+
+echo json_encode([
+  "questions" => $questions,
+  "topics" => $topics
+]);
